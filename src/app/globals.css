@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { @apply bg-white text-ink font-sans antialiased; }
+  input, select, textarea { font-size: 16px; }
+  :focus-visible { outline: 2px solid #62300F; outline-offset: 2px; border-radius: 6px; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 h-12 text-[15px] font-semibold transition duration-150 active:scale-[.98] disabled:opacity-60 disabled:cursor-not-allowed select-none whitespace-nowrap; }
+  .btn-brand { @apply btn bg-brand text-white hover:bg-brand-dark; }
+  .btn-wa { @apply btn bg-wa text-white hover:bg-wa-dark; }
+  .btn-ghost { @apply btn bg-white text-ink border border-line hover:bg-tile; }
+  .btn-soft { @apply btn bg-brand-soft text-brand-dark hover:bg-[#f3d5b8]; }
+  .btn-danger { @apply btn bg-danger text-white hover:opacity-90; }
+  .input { @apply w-full h-12 rounded-xl border border-line bg-white px-4 text-ink placeholder:text-muted/70 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20; }
+  .input[aria-invalid="true"] { @apply border-danger; }
+  textarea.input { @apply h-auto py-3 min-h-[96px] resize-y; }
+  .chip { @apply inline-flex h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-medium text-ink whitespace-nowrap transition hover:bg-tile; }
+  .chip-on { @apply bg-brand text-white border-brand hover:bg-brand; }
+  .card { @apply rounded-2xl border border-line bg-white; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .err { @apply mt-1.5 flex items-center gap-1.5 text-sm text-danger; }
+}
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem); }
+  .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+}
+
+.skeleton { background: linear-gradient(90deg, #f0e6dc 25%, #f8efe6 37%, #f0e6dc 63%); background-size: 400% 100%; animation: shimmer 1.4s ease infinite; }
+@keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .skeleton { animation: none; }
+}
